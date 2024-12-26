@@ -1,1 +1,1 @@
-* SVG templates
+* [[SVG templates]]

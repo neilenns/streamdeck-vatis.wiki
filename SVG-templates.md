@@ -1,6 +1,7 @@
 - [Introduction](#introduction)
 - [ATIS letter variables](#atis-letter-variables)
-- [vATIS status variables](#trackaudio-status-variables)
+- [vATIS status variables](#vatis-status-variables)
+- [Additional Handlebars helpers](#additional-handlebars-helpers)
 
 ## Introduction
 
@@ -10,23 +11,70 @@ For example, the following SVG template (used as the default template for the AT
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" version="1.2" width="144" height="144">
-	<defs>
-		<style>
-			.displayText {
-				fill: {{#if isConnected}}white{{else}}grey{{/if}};
-			}
-			.background {
-				fill: {{#if isNewAtis}}#f60{{else}}black{{/if}};
-			}
-		</style>
-	</defs>
+  <defs>
+    <style>
+      .displayText {
+        fill: {{#if isConnected}}white{{else}}grey{{/if}};
+      }
+      .background {
+        fill: {{#if isNewAtis}}#f60{{else}}black{{/if}};
+      }
+    </style>
+  </defs>
 
-	<rect class="background" width="144" height="144"/>
-	<text class="displayText" x="72" y="36" font-family="Verdana" font-weight="bold" font-size="22"
-		text-anchor="middle">{{title}}</text>
-	<text class="displayText" x="72" y="92" font-family="Verdana" font-weight="bold" font-size="50"
-		text-anchor="middle">{{#if letter}}{{letter}}{{else}}ATIS{{/if}}</text>
-	<text class="displayText" x="72" y="130" font-family="Verdana" font-weight="bold" font-size="22"
-		text-anchor="middle">{{altimeter}}</text>
+  <rect class="background" width="144" height="144"/>
+  <text class="displayText" x="72" y="36" font-family="Verdana" font-weight="bold" font-size="22"
+    text-anchor="middle">{{title}}</text>
+  <text class="displayText" x="72" y="92" font-family="Verdana" font-weight="bold" font-size="50"
+    text-anchor="middle">{{#if letter}}{{letter}}{{else}}ATIS{{/if}}</text>
+  <text class="displayText" x="72" y="130" font-family="Verdana" font-weight="bold" font-size="22"
+    text-anchor="middle">{{altimeter}}</text>
 </svg>
+```
+
+## ATIS letter variables
+
+The following variables are supported with the ATIS letter action:
+
+| Variable    | Description                                |
+| ----------- | ------------------------------------------ |
+| altimeter   | The current altimeter                      |
+| isConnected | True if the station is connected to VATSIM |
+| isNewAtis   | True if the ATIS letter is new             |
+| letter      | The current ATIS letter                    |
+| station     | The station name                           |
+| title       | The title specified by the user            |
+| wind        | The current wind                           |
+
+See the [default ATIS letter template](https://github.com/neilenns/streamdeck-vatis/blob/main/com.neil-enns.vatis.sdPlugin/images/actions/atisLetter/template.svg?short_path=81ad0c6) for an example of these variables in use.
+
+## vATIS status variables
+
+The following variables are supported with the vATIS status action:
+
+| Variable    | Description                                |
+| ----------- | ------------------------------------------ |
+| isConnected | True if the actions are connected to vATIS |
+| title       | The title specified by the user            |
+
+See the [default vATIS status template](https://github.com/neilenns/streamdeck-vatis/blob/main/com.neil-enns.vatis.sdPlugin/images/actions/vatisstatus/template.svg?short_path=b70a7b1) for an example of these variables in use.
+
+## Additional Handlebars helpers
+
+Logical comparison operators are available in addition to the standard helpers. The
+following operators are supported:
+
+| Operator | Description           |
+| -------- | --------------------- |
+| eq       | Equals                |
+| ne       | Not equals            |
+| gt       | Greater than          |
+| gte      | Greater than or equal |
+| lt       | Less than             |
+| lte      | Less than or equal    |
+
+Example:
+
+```xml
+{{#eq altimeter A2999}}
 ```

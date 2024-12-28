@@ -42,10 +42,18 @@ The following variables are supported with the ATIS letter action:
 | isConnected | True if the station is connected to VATSIM |
 | isNewAtis   | True if the ATIS letter is new             |
 | letter      | The current ATIS letter                    |
+| pressure    | A pressure object with the altimeter details |
 | station     | The station name                           |
 | title       | The title specified by the user            |
 | wind        | The current wind                           |
 
+The pressure object contains the following properties:
+
+| Property | Description |
+| - | - |
+| Unit | The unit for the pressure, either `MercuryInche` or `hPA` |
+| Value | The value of the pressure, without a decimal point, e.g. 2999 |
+ 
 See the [default ATIS letter template](https://github.com/neilenns/streamdeck-vatis/blob/main/com.neil-enns.vatis.sdPlugin/images/actions/atisLetter/template.svg?short_path=81ad0c6) for an example of these variables in use.
 
 ## vATIS status variables

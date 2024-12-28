@@ -76,5 +76,7 @@ following operators are supported:
 Example:
 
 ```xml
-{{#eq altimeter A2999}}
+{{#if (lte pressureValue 2992)}} {{else}} {{/if}}
 ```
+
+A complete example is available in the [ATIS letter default svg template](https://github.com/neilenns/streamdeck-vatis/blob/main/com.neil-enns.vatis.sdPlugin/images/actions/atisLetter/template.svg?short_path=964ff7e).

@@ -11,24 +11,35 @@ For example, the following SVG template (used as the default template for the AT
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" version="1.2" width="144" height="144">
-  <defs>
-    <style>
-      .displayText {
-        fill: {{#if isConnected}}white{{else}}grey{{/if}};
-      }
-      .background {
-        fill: {{#if isNewAtis}}#f60{{else}}black{{/if}};
-      }
-    </style>
-  </defs>
+	<defs>
+		<style>
+			.displayText {
+				fill: {{#if isConnected}}white{{else}}grey{{/if}};
+			}
+			.altimeterText {
+				{{#if (eq pressure.unit "MercuryInch")}}
+					{{#if (lte pressure.value 2991 )}}
+						fill: {{#if isConnected}}red{{else}}grey{{/if}};
+					{{else}}
+						fill: {{#if isConnected}}white{{else}}grey{{/if}};
+					{{/if}}
+				{{else}}
+					fill: {{#if isConnected}}white{{else}}grey{{/if}};
+				{{/if}}
+			}
+			.background {
+				fill: {{#if isNewAtis}}#e96518{{else}}black{{/if}};
+			}
+		</style>
+	</defs>
 
-  <rect class="background" width="144" height="144"/>
-  <text class="displayText" x="72" y="36" font-family="Verdana" font-weight="bold" font-size="22"
-    text-anchor="middle">{{title}}</text>
-  <text class="displayText" x="72" y="92" font-family="Verdana" font-weight="bold" font-size="50"
-    text-anchor="middle">{{#if letter}}{{letter}}{{else}}ATIS{{/if}}</text>
-  <text class="displayText" x="72" y="130" font-family="Verdana" font-weight="bold" font-size="22"
-    text-anchor="middle">{{altimeter}}</text>
+	<rect class="background" width="144" height="144"/>
+	<text class="displayText" x="72" y="36" font-family="Verdana" font-weight="bold" font-size="22"
+		text-anchor="middle">{{title}}</text>
+	<text class="displayText" x="72" y="92" font-family="Verdana" font-weight="bold" font-size="50"
+		text-anchor="middle">{{#if letter}}{{letter}}{{else}}ATIS{{/if}}</text>
+	<text class="altimeterText" x="72" y="130" font-family="Verdana" font-weight="bold" font-size="22"
+		text-anchor="middle">{{pressure.formattedValue}}</text>
 </svg>
 ```
 
@@ -51,8 +62,9 @@ The pressure object contains the following properties:
 
 | Property | Description |
 | - | - |
-| Unit | The unit for the pressure, either `MercuryInch` or `hPa` |
-| Value | The value of the pressure, without a decimal point, e.g. 2999 |
+| formattedValue | A formatted display of the pressure, either A2999 or Q910 for example depending on the unit |
+| value | The value of the pressure, without a decimal point, e.g. 2999 |
+| unit | The unit for the pressure, either `MercuryInch` or `hPa` |
  
 See the [default ATIS letter template](https://github.com/neilenns/streamdeck-vatis/blob/main/com.neil-enns.vatis.sdPlugin/images/actions/atisLetter/template.svg?short_path=81ad0c6) for an example of these variables in use.
 
